@@ -58,3 +58,17 @@ class ContactService:
         if not self.contacts:
             return "Aucun contact"
         return "\n".join([str(contact) for contact in self.contacts])
+
+    def modifier_contact(self, contact_id: int, nom: str = None, prenom: str = None) -> bool:
+        """Modifie le nom et/ou le prénom d'un contact existant."""
+        contact = self.obtenir_contact_par_id(contact_id)
+        if not contact:
+            return False
+        modified = False
+        if nom is not None:
+            contact.nom = nom
+            modified = True
+        if prenom is not None:
+            contact.prenom = prenom
+            modified = True
+        return modified
