@@ -4,9 +4,57 @@ class ContactService:
     def __init__(self):
         self.contacts = []
 
-    def ajouter_contact(self, nom, prenom, telephone):
-        contact = Contact(nom, prenom, telephone)
+    def ajouter_contact(self, nom, prenom):
+        """Ajoute un nouveau contact"""
+        contact = Contact(nom, prenom)
         self.contacts.append(contact)
+        return contact
+
+    def ajouter_telephone(self, contact_id: int, telephone: str) -> bool:
+        """Ajoute un numéro à un contact"""
+        contact = self.obtenir_contact_par_id(contact_id)
+        if contact and not self.numero_existe(telephone):
+            contact.ajouter_telephone(telephone)
+            return True
+        return False
+
+    def numero_existe(self, telephone: str) -> bool:
+        """Vérifie si le numéro existe déjà"""
+        for contact in self.contacts:
+            if telephone in contact.telephones.values():
+                return True
+        return False
 
     def lister_contacts(self):
+        """Retourne la liste de tous les contacts"""
         return self.contacts
+
+    def obtenir_contact_par_id(self, contact_id: int):
+        """Récupère un contact par son ID"""
+        for contact in self.contacts:
+            if contact.id == contact_id:
+                return contact
+        return None
+
+    def supprimer_contact(self, contact_id: int) -> bool:
+        """Supprime un contact par son ID"""
+        initial_length = len(self.contacts)
+        self.contacts = [c for c in self.contacts if c.id != contact_id]
+        return len(self.contacts) < initial_length
+
+    def supprimer_telephone(self, contact_id: int, tel_id: int) -> bool:
+        """Supprime un numéro d'un contact par son ID"""
+        contact = self.obtenir_contact_par_id(contact_id)
+        if contact:
+            return contact.supprimer_telephone(tel_id)
+        return False
+
+    def compter_contacts(self) -> int:
+        """Retourne le nombre total de contacts"""
+        return len(self.contacts)
+
+    def afficher_contacts_detail(self):
+        """Affiche tous les contacts avec détails"""
+        if not self.contacts:
+            return "Aucun contact"
+        return "\n".join([str(contact) for contact in self.contacts])
