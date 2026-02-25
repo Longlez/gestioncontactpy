@@ -27,6 +27,13 @@ class Contact:
         """Récupère un numéro par son ID"""
         return self.telephones.get(tel_id)
 
+    def modifier_telephone(self, tel_id: int, nouveau_num: str) -> bool:
+        """Modifie un numéro existant par son ID"""
+        if tel_id in self.telephones:
+            self.telephones[tel_id] = nouveau_num
+            return True
+        return False
+
     def __str__(self):
         tel_str = ", ".join([f"ID:{tid}:{tel}" for tid, tel in self.telephones.items()])
         return f"ID Contact: {self.id} | {self.prenom} {self.nom} | Téléphones: {tel_str if tel_str else 'Aucun'}"

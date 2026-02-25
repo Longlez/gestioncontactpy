@@ -72,3 +72,19 @@ class ContactService:
             contact.prenom = prenom
             modified = True
         return modified
+
+    def modifier_telephone(self, contact_id: int, tel_id: int, nouveau_num: str) -> bool:
+        """Modifie un numéro d'un contact. Empêche les doublons."""
+        contact = self.obtenir_contact_par_id(contact_id)
+        if not contact:
+            return False
+
+        actuel = contact.obtenir_telephone(tel_id)
+        if actuel is None:
+            return False
+
+        # Si le nouveau numéro est différent et existe déjà ailleurs -> refuse
+        if nouveau_num != actuel and self.numero_existe(nouveau_num):
+            return False
+
+        return contact.modifier_telephone(tel_id, nouveau_num)
